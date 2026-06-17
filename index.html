@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date With Me ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Trebuchet MS', sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:25px;
+width:90%;
+max-width:500px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,0.15);
+position:relative;
+z-index:10;
+}
+
+.page{
+display:none;
+}
+
+.page.active{
+display:block;
+}
+
+h1{
+color:#ff4f8b;
+margin-bottom:20px;
+}
+
+p{
+margin-bottom:20px;
+color:#555;
+}
+
+button{
+border:none;
+padding:12px 25px;
+font-size:18px;
+border-radius:12px;
+cursor:pointer;
+transition:0.3s;
+margin:10px;
+}
+
+.yesBtn{
+background:#ff4f8b;
+color:white;
+}
+
+.yesBtn:hover{
+transform:scale(1.05);
+}
+
+.noBtn{
+background:#d9d9d9;
+position:absolute;
+}
+
+input,
+textarea{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid #ddd;
+margin-top:15px;
+font-size:16px;
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+.whatsappBtn{
+background:#25D366;
+color:white;
+font-weight:bold;
+}
+
+.heart{
+position:absolute;
+color:#ff8db3;
+opacity:0.35;
+animation:float linear infinite;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) rotate(0deg);
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="card">
+
+<div id="page1" class="page active">
+<h1>❤️ Will You Go On A Date With Me? ❤️</h1>
+
+<button class="yesBtn" onclick="showPage(2)">
+Yes 😍
+</button>
+
+<button class="noBtn" id="noBtn">
+No 🙈
+</button>
+
+</div>
+
+<div id="page2" class="page">
+<h1>📅 Pick A Date</h1>
+
+<input type="date" id="date">
+
+<br><br>
+
+<button class="yesBtn" onclick="showPage(3)">
+Continue ❤️
+</button>
+
+</div>
+
+<div id="page3" class="page">
+
+<h1>✨ What Do You Want To Do?</h1>
+
+<textarea
+id="activity"
+placeholder="Movie? Dinner? Long drive? Stargazing?">
+</textarea>
+
+<br><br>
+
+<button class="yesBtn" onclick="prepareSummary()">
+Continue ❤️
+</button>
+
+</div>
+
+<div id="page4" class="page">
+
+<h1>🎉 It's A Date! 🎉</h1>
+
+<p id="summary"></p>
+
+<button class="whatsappBtn" onclick="sendWhatsApp()">
+💚 Confirm Date On WhatsApp
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let chosenDate = "";
+let chosenActivity = "";
+
+function showPage(page){
+
+document.querySelectorAll('.page')
+.forEach(p=>p.classList.remove('active'));
+
+document.getElementById('page'+page)
+.classList.add('active');
+}
+
+const noBtn = document.getElementById('noBtn');
+
+noBtn.addEventListener('mouseover',()=>{
+
+const x=Math.random()*(window.innerWidth-150);
+const y=Math.random()*(window.innerHeight-80);
+
+noBtn.style.left=x+'px';
+noBtn.style.top=y+'px';
+
+});
+
+function prepareSummary(){
+
+chosenDate =
+document.getElementById('date').value;
+
+chosenActivity =
+document.getElementById('activity').value;
+
+document.getElementById('summary').innerHTML=
+`
+❤️ <strong>Date:</strong> ${chosenDate}
+<br><br>
+✨ <strong>Plan:</strong> ${chosenActivity}
+`;
+
+showPage(4);
+}
+
+function sendWhatsApp(){
+
+const phone='9766933086';
+
+const message=
+`❤️ DATE CONFIRMED ❤️
+
+📅 Date:
+${chosenDate}
+
+✨ Plan:
+${chosenActivity}
+
+Can't wait ❤️`;
+
+window.open(
+`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
+'_blank'
+);
+
+}
+
+const heartsContainer =
+document.getElementById('hearts');
+
+for(let i=0;i<40;i++){
+
+const heart =
+document.createElement('div');
+
+heart.classList.add('heart');
+
+heart.innerHTML='❤️';
+
+heart.style.left=
+Math.random()*100+'vw';
+
+heart.style.fontSize=
+(15+Math.random()*25)+'px';
+
+heart.style.animationDuration=
+(8+Math.random()*12)+'s';
+
+heart.style.animationDelay=
+Math.random()*10+'s';
+
+heartsContainer.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>
