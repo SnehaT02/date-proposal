@@ -3,117 +3,124 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Date With Me ❤️</title>
+<title>Dear Favourite Muggle ❤️</title>
 
 <style>
 
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Trebuchet MS', sans-serif;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Trebuchet MS', sans-serif;
 }
 
 body{
-background:linear-gradient(135deg,#ffd6e7,#ffeef5);
-height:100vh;
-overflow:hidden;
-display:flex;
-justify-content:center;
-align-items:center;
-position:relative;
+    background:linear-gradient(135deg,#ffd6e7,#fff0f6);
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
 }
 
 .card{
-background:white;
-padding:40px;
-border-radius:25px;
-width:90%;
-max-width:500px;
-text-align:center;
-box-shadow:0 15px 40px rgba(0,0,0,0.15);
-position:relative;
-z-index:10;
+    width:90%;
+    max-width:550px;
+    background:white;
+    border-radius:25px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    position:relative;
+    z-index:10;
 }
 
 .page{
-display:none;
+    display:none;
 }
 
 .page.active{
-display:block;
+    display:block;
 }
 
 h1{
-color:#ff4f8b;
-margin-bottom:20px;
+    color:#ff4f8b;
+    margin-bottom:20px;
 }
 
-p{
-margin-bottom:20px;
-color:#555;
+h2{
+    color:#ff4f8b;
+    margin-top:15px;
+}
+
+.intro{
+    font-size:18px;
+    line-height:1.7;
+    color:#555;
+    margin-bottom:20px;
 }
 
 button{
-border:none;
-padding:12px 25px;
-font-size:18px;
-border-radius:12px;
-cursor:pointer;
-transition:0.3s;
-margin:10px;
+    border:none;
+    border-radius:12px;
+    padding:12px 25px;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+    margin:10px;
 }
 
 .yesBtn{
-background:#ff4f8b;
-color:white;
+    background:#ff4f8b;
+    color:white;
 }
 
 .yesBtn:hover{
-transform:scale(1.05);
+    transform:scale(1.05);
 }
 
 .noBtn{
-background:#d9d9d9;
-position:absolute;
+    background:#d9d9d9;
+    position:absolute;
+}
+
+.whatsappBtn{
+    background:#25D366;
+    color:white;
+    font-weight:bold;
 }
 
 input,
 textarea{
-width:100%;
-padding:12px;
-border-radius:10px;
-border:1px solid #ddd;
-margin-top:15px;
-font-size:16px;
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    font-size:16px;
+    margin-top:15px;
 }
 
 textarea{
-height:120px;
-resize:none;
-}
-
-.whatsappBtn{
-background:#25D366;
-color:white;
-font-weight:bold;
+    resize:none;
+    height:120px;
 }
 
 .heart{
-position:absolute;
-color:#ff8db3;
-opacity:0.35;
-animation:float linear infinite;
-pointer-events:none;
+    position:absolute;
+    pointer-events:none;
+    opacity:0.3;
+    animation:float linear infinite;
 }
 
 @keyframes float{
-0%{
-transform:translateY(100vh) rotate(0deg);
-}
-100%{
-transform:translateY(-120vh) rotate(360deg);
-}
+    0%{
+        transform:translateY(110vh) rotate(0deg);
+    }
+
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+    }
 }
 
 </style>
@@ -121,12 +128,25 @@ transform:translateY(-120vh) rotate(360deg);
 
 <body>
 
-<div id="hearts"></div>
+<div id="heartContainer"></div>
 
 <div class="card">
 
+<!-- PAGE 1 -->
+
 <div id="page1" class="page active">
-<h1>❤️ Will You Go On A Date With Me? ❤️</h1>
+
+<h1>❤️ Dear Favourite Muggle ❤️</h1>
+
+<p class="intro">
+I know I screwed up... 🥺
+<br><br>
+How about I make it up to you?
+</p>
+
+<h2>Will you go on a date with me?</h2>
+
+<br>
 
 <button class="yesBtn" onclick="showPage(2)">
 Yes 😍
@@ -138,8 +158,13 @@ No 🙈
 
 </div>
 
+<!-- PAGE 2 -->
+
 <div id="page2" class="page">
+
 <h1>📅 Pick A Date</h1>
+
+<p>Select the day you'd like me to take you out ❤️</p>
 
 <input type="date" id="date">
 
@@ -151,14 +176,16 @@ Continue ❤️
 
 </div>
 
+<!-- PAGE 3 -->
+
 <div id="page3" class="page">
 
-<h1>✨ What Do You Want To Do?</h1>
+<h1>✨ What Would You Like To Do?</h1>
 
 <textarea
 id="activity"
-placeholder="Movie? Dinner? Long drive? Stargazing?">
-</textarea>
+placeholder="Movie? Dinner? Long drive? Stargazing? Coffee date?"
+></textarea>
 
 <br><br>
 
@@ -168,11 +195,19 @@ Continue ❤️
 
 </div>
 
+<!-- PAGE 4 -->
+
 <div id="page4" class="page">
 
-<h1>🎉 It's A Date! 🎉</h1>
+<h1>🎉 YAYYYYY! 🎉</h1>
+
+<p style="font-size:22px; margin-bottom:20px;">
+You picked the correct answer 😘❤️
+</p>
 
 <p id="summary"></p>
+
+<br>
 
 <button class="whatsappBtn" onclick="sendWhatsApp()">
 💚 Confirm Date On WhatsApp
@@ -189,91 +224,106 @@ let chosenActivity = "";
 
 function showPage(page){
 
-document.querySelectorAll('.page')
-.forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.page')
+    .forEach(p => p.classList.remove('active'));
 
-document.getElementById('page'+page)
-.classList.add('active');
+    document.getElementById('page'+page)
+    .classList.add('active');
 }
+
+/* MOVING NO BUTTON */
 
 const noBtn = document.getElementById('noBtn');
 
-noBtn.addEventListener('mouseover',()=>{
+function moveButton(){
 
-const x=Math.random()*(window.innerWidth-150);
-const y=Math.random()*(window.innerHeight-80);
+    const x =
+    Math.random() * (window.innerWidth - 200);
 
-noBtn.style.left=x+'px';
-noBtn.style.top=y+'px';
+    const y =
+    Math.random() * (window.innerHeight - 100);
 
-});
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+}
+
+noBtn.addEventListener('mouseover', moveButton);
+noBtn.addEventListener('click', moveButton);
+
+/* SUMMARY PAGE */
 
 function prepareSummary(){
 
-chosenDate =
-document.getElementById('date').value;
+    chosenDate =
+    document.getElementById('date').value;
 
-chosenActivity =
-document.getElementById('activity').value;
+    chosenActivity =
+    document.getElementById('activity').value;
 
-document.getElementById('summary').innerHTML=
-`
-❤️ <strong>Date:</strong> ${chosenDate}
-<br><br>
-✨ <strong>Plan:</strong> ${chosenActivity}
-`;
+    document.getElementById('summary').innerHTML =
+    `
+    ❤️ <strong>Date:</strong> ${chosenDate}
+    <br><br>
+    ✨ <strong>Plan:</strong> ${chosenActivity}
+    `;
 
-showPage(4);
+    showPage(4);
 }
+
+/* WHATSAPP */
 
 function sendWhatsApp(){
 
-const phone='9766933086';
+    const phone = '9766933086';
 
-const message=
+    const message =
 `❤️ DATE CONFIRMED ❤️
+
+Dear Favourite Muggle,
+
+I officially accept your invitation 😘
 
 📅 Date:
 ${chosenDate}
 
-✨ Plan:
+✨ What I want to do:
 ${chosenActivity}
 
-Can't wait ❤️`;
+Now you better not cancel 😏❤️`;
 
-window.open(
-`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
-'_blank'
-);
-
+    window.open(
+    `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
+    '_blank'
+    );
 }
 
-const heartsContainer =
-document.getElementById('hearts');
+/* FLOATING HEARTS */
 
-for(let i=0;i<40;i++){
+const heartContainer =
+document.getElementById('heartContainer');
 
-const heart =
-document.createElement('div');
+for(let i=0;i<80;i++){
 
-heart.classList.add('heart');
+    const heart =
+    document.createElement('div');
 
-heart.innerHTML='❤️';
+    heart.classList.add('heart');
 
-heart.style.left=
-Math.random()*100+'vw';
+    heart.innerHTML = '❤️';
 
-heart.style.fontSize=
-(15+Math.random()*25)+'px';
+    heart.style.left =
+    Math.random()*100 + 'vw';
 
-heart.style.animationDuration=
-(8+Math.random()*12)+'s';
+    heart.style.fontSize =
+    (12 + Math.random()*24) + 'px';
 
-heart.style.animationDelay=
-Math.random()*10+'s';
+    heart.style.animationDuration =
+    (8 + Math.random()*12) + 's';
 
-heartsContainer.appendChild(heart);
+    heart.style.animationDelay =
+    '-' + (Math.random()*20) + 's';
 
+    heartContainer.appendChild(heart);
 }
 
 </script>
